@@ -1,12 +1,12 @@
 Markdown
 # Arabic Astronomy Text Generation using RNN & LSTM
 
-## 📌 Overview
+## Overview
 This repository contains a Deep Learning project focused on generating Arabic text at both the **character level** and **word level**. The models are trained on a custom Arabic corpus containing rich astronomical data (`astronomy_data.txt`), covering topics like black holes, the Big Bang, and the James Webb Space Telescope. 
 
 The project implements and compares standard Recurrent Neural Networks (SimpleRNN) and Long Short-Term Memory (LSTM) networks using TensorFlow/Keras.
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 ├── astronomy_data.txt            # The Arabic text corpus used for training
@@ -20,14 +20,14 @@ The project implements and compares standard Recurrent Neural Networks (SimpleRN
 ├── lstm*.h5                      # Saved character-level LSTM models (epochs 10, 20, 50)
 ├── WordLevel_LSTM_epoch_*.h5     # Saved word-level LSTM models (epochs 10, 20, 50)
 └── requirements.txt              # Python dependencies required to run the project
-🛠️ Dependencies
+Dependencies
 Ensure you have the following Python libraries installed before running the scripts:
 
 Bash
 pip install -r requirements.txt
 (Dependencies include numpy, tensorflow, arabic-reshaper, and python-bidi for proper Arabic text rendering in the terminal).
 
-🚀 Usage
+Usage
 1. Training the Models
 If you want to retrain the models from scratch, run the main scripts. The scripts will automatically tokenize the text, build the sequences, and save the models at epochs 10, 20, and 50 using a custom Keras Callback.
 
@@ -66,7 +66,7 @@ Seed: نظرية الانفجار العظيم
 
 Count: 20
 
-🧠 Models Architecture Overview
+Models Architecture Overview
 Character-Level Models (main.py)
 Sequence Length: 40 characters.
 
@@ -79,7 +79,7 @@ Sequence Length: 5 words.
 
 LSTM: An Embedding layer followed by two LSTM layers (256 units each) with Dropout(0.2), ending with a dense softmax output matching the vocabulary size.
 
-📈 Future Improvements
+Future Improvements
 Validation Split: The current fit() methods train on the entire dataset without an evaluation split. Introducing validation_split=0.2 will help monitor overfitting, especially with 50 epochs.
 
 Early Stopping: Implementing the EarlyStopping callback alongside the custom SaveEpoch callback can prevent the model from memorizing the text too rigidly.
